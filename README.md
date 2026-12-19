@@ -84,3 +84,7 @@ Only `rejected` and `survived` count as decided. Exit **0** for a complete repor
 - `--timeout SECONDS` applies independently to every command, defaulting to 600. Reports atomically replace the named output files.
 
 See [scope, limitations and test commands](docs/evidence.md). This independent project uses the MIT license.
+
+---
+
+[Three-step tour](https://machatter1.github.io/rattle-arcade/guide/#mutate/1) · [Rattle Field Guide](https://machatter1.github.io/rattle-arcade/guide/) · [Related project · Sidewinder (Rattle Debug)](https://github.com/MacHatter1/rattle-debug)

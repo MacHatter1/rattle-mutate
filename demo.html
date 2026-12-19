@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-kTShZn0ZjxXRDMVWXVZQpBbzdCE/+DS/ur+sXPNAbfY='; script-src 'sha256-vxx4R/nEzFQysRnjxRrJ7yGAyA7uKWQkNsdB94U3Wpo='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-ShY2EOdPscJXEwSNQlYeAIZeXAFB1IZ2rfGjNZrtHzA='; script-src 'sha256-vxx4R/nEzFQysRnjxRrJ7yGAyA7uKWQkNsdB94U3Wpo='; base-uri 'none'; form-action 'none'">
 <title>Kingsnake · Rattle Mutate</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%22-11%20-48%20252%20252%22%20fill%3D%22none%22%20stroke%3D%22%232e2226%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Crect%20x%3D%22-10%22%20y%3D%22-47%22%20width%3D%22250%22%20height%3D%22250%22%20rx%3D%2260%22%20stroke%3D%22none%22%20fill%3D%22%23f9c6bb%22/%3E%20%3Cdefs%3E%3Cpath%20id%3D%22k%22%20d%3D%22M32%2059C9%20105%2052%20142%2082%2095l29-51c14-26%2052-13%2053%2014%201%2023-34%2044-16%2062%2012%2012%2038%201%2043-24%22/%3E%3C/defs%3E%20%3Cuse%20href%3D%22%23k%22%20stroke-width%3D%2235%22/%3E%20%3Cuse%20href%3D%22%23k%22%20stroke-width%3D%2227%22%20stroke%3D%22%23ed5542%22/%3E%20%3Cuse%20href%3D%22%23k%22%20stroke-width%3D%2227%22%20stroke-dasharray%3D%2226%2029%22%20stroke-linecap%3D%22butt%22%20stroke-dashoffset%3D%22-11%22/%3E%20%3Cuse%20href%3D%22%23k%22%20stroke-width%3D%2227%22%20stroke-dasharray%3D%2210%2045%22%20stroke-linecap%3D%22butt%22%20stroke-dashoffset%3D%22-19%22%20stroke%3D%22%23ffd667%22/%3E%20%3Cpath%20d%3D%22M174%20108q-7-17%206-35%2024-17%2036%204-1%2025-19%2032-10%205-19%202%22%20fill%3D%22%23ed5542%22/%3E%20%3Cpath%20d%3D%22M205%2089l11-3m-13%205%206%209m-1-1%207%202m-7-2%201%206%22%20stroke%3D%22%23982b3a%22%20stroke-width%3D%223.5%22/%3E%20%3Ccircle%20cx%3D%22191%22%20cy%3D%2280%22%20r%3D%2210%22%20fill%3D%22%23fff1ba%22/%3E%3Ccircle%20cx%3D%22194%22%20cy%3D%2281%22%20r%3D%225%22%20fill%3D%22%232e2226%22%20stroke-width%3D%220%22/%3E%20%3Cpath%20d%3D%22M38%2031%2032%2012l16%208%2010-14%208%2017%2016-4-10%2019z%22%20fill%3D%22%23ffd667%22/%3E%20%3Cpath%20d%3D%22M96%20127h22m-7-6%207%206-7%206M123%20107h-22m7-6-7%206%207%206%22%20stroke-width%3D%224%22/%3E%20%3C/svg%3E%20">
 <style>:root{
@@ -164,6 +164,11 @@ dialog::backdrop{background:#19203e70}
   #filters button{font-size:12px;gap:4px}#filters .icon{display:none}
   #controls{font-size:12px}.measure{gap:8px}.heading code{font-size:12px}
 }
+header a.brand{color:inherit;text-decoration:none}
+header a.brand:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}
+header a.brand .repo-label{display:inline-block;white-space:nowrap;margin-left:4px;padding:2px 0 2px 14px;border-left:1px solid color-mix(in srgb,currentColor 23%,transparent);font:500 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:0;opacity:.86}
+header a.brand:hover .repo-label{opacity:1;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:498px){header a.brand .repo-label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;border:none;padding:0}}
 </style>
 </head>
 <body>
@@ -183,7 +188,7 @@ dialog::backdrop{background:#19203e70}
 <a href="#detail" class="skip">Skip to the selected mutation</a>
 <header>
   <div class="wrap bar">
-    <div class="brand">
+    <a class="brand" href="https://github.com/MacHatter1/rattle-mutate" target="_blank" rel="noopener noreferrer" title="Kingsnake on GitHub">
       <svg aria-hidden="true" width="36" height="36" xmlns="http://www.w3.org/2000/svg" viewBox="-11 -48 252 252" fill="none" stroke="#2e2226" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
   <rect x="-10" y="-47" width="250" height="250" rx="60" stroke="none" fill="#f9c6bb"/>
   <defs><path id="k" d="M32 59C9 105 52 142 82 95l29-51c14-26 52-13 53 14 1 23-34 44-16 62 12 12 38 1 43-24"/></defs>
@@ -197,8 +202,7 @@ dialog::backdrop{background:#19203e70}
   <path d="M38 31 32 12l16 8 10-14 8 17 16-4-10 19z" fill="#ffd667"/>
   <path d="M96 127h22m-7-6 7 6-7 6M123 107h-22m7-6-7 6 7 6" stroke-width="4"/>
 </svg>
-      Kingsnake
-    </div>
+      Kingsnake <span class="repo-label">GitHub <span aria-hidden="true">↗</span></span></a>
     <button class="primary" id="save"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Export JSON</button>
   </div>
 </header>

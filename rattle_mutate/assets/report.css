@@ -156,3 +156,8 @@ dialog::backdrop{background:#19203e70}
   #filters button{font-size:12px;gap:4px}#filters .icon{display:none}
   #controls{font-size:12px}.measure{gap:8px}.heading code{font-size:12px}
 }
+header a.brand{color:inherit;text-decoration:none}
+header a.brand:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}
+header a.brand .repo-label{display:inline-block;white-space:nowrap;margin-left:4px;padding:2px 0 2px 14px;border-left:1px solid color-mix(in srgb,currentColor 23%,transparent);font:500 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:0;opacity:.86}
+header a.brand:hover .repo-label{opacity:1;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:498px){header a.brand .repo-label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;border:none;padding:0}}
