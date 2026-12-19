@@ -1,0 +1,3 @@
+module(name = "audio_levels")
+
+bazel_dep(name = "rattle")

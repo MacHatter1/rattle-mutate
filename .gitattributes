@@ -1,0 +1,12 @@
+* text=auto
+*.rt text eol=lf
+*.antt text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.log text eol=lf
+*.gif binary
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+demo.html linguist-generated=true

@@ -1,0 +1,21 @@
+Checking contracts of levels
+Checking theorem of levels
+error: `rattle_mutate_probe` has goals that its tactic doesn't prove
+  --> src/lib.rt:26:1
+   |
+26 | pub fn rattle_mutate_probe() -> u8
+   | ^
+      this-call : ThisCall
+    goal returns, line 29 : ⟦result ≡ 1⟧ where result = 0
+      -- change the statement, or bring in a hypothesis that makes it hold — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.levels.contracts.rattle_mutate_probe-ensures-as-written {𝓁} record {} known.this-call 0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.levels.crate.needs use rattle_mutate_probe-returns-goal
+      pub rattle_mutate_probe-returns {𝓁} : rattle_mutate_probe-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      rattle_mutate_probe-returns known = grind_qf
+
+found 1 error

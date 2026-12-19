@@ -1,0 +1,23 @@
+// Both channels start with the same volume limiter.
+// Only one contract promises to preserve quiet samples.
+#[total]
+pub fn ceiling(volume: u8) -> u8
+    ensures { result ≤ 96 }
+{
+    if volume > 96 { 96 } else { volume }
+}
+
+#[total]
+pub fn limiter(volume: u8) -> u8
+    ensures { result ≡ cond (ltb 96 volume) 96 volume }
+{
+    if volume > 96 { 96 } else { volume }
+}
+
+// The noise gate opens at volume 16.
+#[total]
+pub fn gate(volume: u8) -> bool
+    ensures { result ≡ ltb 15 volume }
+{
+    volume >= 16
+}

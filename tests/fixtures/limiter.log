@@ -1,0 +1,34 @@
+Checking contracts of levels
+Checking theorem of levels
+error: `limiter` has goals that its tactic doesn't prove
+  --> src/lib.rt:11:1
+   |
+11 | pub fn limiter(volume: u8) -> u8
+   | ^
+      this-call : ThisCall
+      args : { volume : ℕ; }
+      ranges : { volume : args.volume < (2 ^ 8); }
+      if-volume-gt96 : { value : ℕ; branch :
+      | inl way
+        if-volume-gt96 : { is : 96 < args.volume; }
+        value-is : if-volume-gt96.value ≡ 0
+      | inr way
+        if-volume-gt96 : { is : args.volume ≤ 96; }
+        value-is : if-volume-gt96.value ≡ args.volume
+      }
+      ranges-if-volume-gt96 : { value : if-volume-gt96.value < (2 ^ 8); }
+    goal returns, line 14 : ⟦result ≡ cond (ltb 96 volume) 96 volume⟧ where volume = args.volume, result = if-volume-gt96.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.levels.contracts.limiter-ensures-as-written {𝓁} record {} known.this-call known.args.volume known.if-volume-gt96.value`
+      -- at `std.Bool.cond (native.Bool.ltb 96 known.args.volume) 96 known.args.volume` = `96`, `known.if-volume-gt96.value` = `0`, `known.args.volume` = `98`, `Prim.Native.Nat.compare 97 known.args.volume`
+      -- = `Prim.Native.Nat.lt`, `native.Bool.ltb 96 known.args.volume` = `std.Bool.true`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.levels.crate.needs use limiter-returns-goal
+      pub limiter-returns {𝓁} : limiter-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      limiter-returns known = grind_qf
+
+found 1 error

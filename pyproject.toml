@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rattle-mutate"
+version = "0.1.0"
+description = "Isolate Rattle implementation edits and inspect the proof obligations they break."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+rattle-mutate = "rattle_mutate.cli:main"
+
+[tool.setuptools]
+packages = ["rattle_mutate"]
+
+[tool.setuptools.package-data]
+rattle_mutate = ["assets/*"]

@@ -1,0 +1,37 @@
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  cli:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ["3.10", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python3 -m unittest discover -s tests
+      - run: python3 scripts/build_demo.py --check
+      - run: python3 -m pip install .
+      - run: cd "$RUNNER_TEMP" && rattle-mutate "$GITHUB_WORKSPACE/examples/levels" --list --html smoke.html
+
+  offline-report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - run: npm install --ignore-scripts --no-save playwright@1.66.1 @axe-core/playwright@4.14.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser.cjs

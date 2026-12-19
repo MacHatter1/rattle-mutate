@@ -1,0 +1,9 @@
+Checking contracts of levels
+Checking theorem of levels
+error: expected `bool`, found `u8`
+  --> src/lib.rt:22:5
+   |
+22 |     volume + 16
+   |     ^^^^^^^^^^^
+
+found 1 error
